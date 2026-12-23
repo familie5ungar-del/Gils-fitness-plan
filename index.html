@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#58CC02">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Bewegungsreise · 22 Tage Power</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            duo: {
+              green: '#58CC02',
+              greenDark: '#46A302',
+              blue: '#1CB0F6',
+              blueDark: '#1899D6',
+              yellow: '#FFC800',
+              orange: '#FF9600',
+              orangeDark: '#E58500',
+              red: '#FF4B4B',
+              purple: '#CE82FF',
+              purpleDark: '#A560E8',
+              text: '#3C3C3C',
+              muted: '#777777',
+              bg: '#F7F7F7',
+              border: '#E5E5E5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Nunito', system-ui, sans-serif;
+      background-color: #F7F7F7;
+      color: #3C3C3C;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Taktile 3D-Buttons im Duolingo-Stil */
+    .btn-3d {
+      transition: transform 0.08s ease, border-bottom-width 0.08s ease, filter 0.12s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+    }
+    .btn-green {
+      background: #58CC02;
+      color: #FFFFFF;
+      border-bottom: 5px solid #46A302;
+    }
+    .btn-green:active { border-bottom-width: 1px; }
+
+    .btn-blue {
+      background: #1CB0F6;
+      color: #FFFFFF;
+      border-bottom: 5px solid #1899D6;
+    }
+    .btn-blue:active { border-bottom-width: 1px; }
+
+    .btn-orange {
+      background: #FFC800;
+      color: #3C3C3C;
+      border-bottom: 5px solid #E58500;
+    }
+    .btn-orange:active { border-bottom-width: 1px; }
+
+    .btn-white {
+      background: #FFFFFF;
+      color: #3C3C3C;
+      border: 2px solid #E5E5E5;
+      border-bottom: 4px solid #D4D4D4;
+    }
+    .btn-white:active { border-bottom-width: 2px; transform: translateY(2px); }
+
+    /* Pfad-Knoten (rund, 3D) */
+    .path-node {
+      width: 78px;
+      height: 74px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .path-node:active {
+      transform: translateY(5px);
+    }
+    .node-done {
+      background: #FFC800;
+      border-bottom: 7px solid #E58500;
+      color: #FFFFFF;
+    }
+    .node-current {
+      background: #58CC02;
+      border-bottom: 7px solid #46A302;
+      color: #FFFFFF;
+      animation: bounce-soft 2.2s ease-in-out infinite;
+      box-shadow: 0 0 0 8px rgba(88, 204, 2, 0.18);
+    }
+    .node-future {
+      background: #E5E5E5;
+      border-bottom: 7px solid #CFCFCF;
+      color: #AFAFAF;
+    }
+
+    @keyframes bounce-soft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes float-mascot {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .mascot-float {
+      animation: float-mascot 3s ease-in-out infinite;
+    }
+
+    /* Subtile Bewegungsanimationen für den Athleten */
+    @keyframes ex-jump {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      40% { transform: translateY(-10px) scaleY(1.03); }
+      75% { transform: translateY(2px) scaleY(0.97); }
+    }
+    @keyframes ex-pulse {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(7px); }
+    }
+    @keyframes ex-drive {
+      0%, 100% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+    }
+    .anim-jump { animation: ex-jump 1.3s ease-in-out infinite; transform-origin: bottom center; }
+    .anim-pulse { animation: ex-pulse 1.1s ease-in-out infinite; transform-origin: bottom center; }
+    .anim-drive { animation: ex-drive 0.9s ease-in-out infinite; transform-origin: center center; }
+
+    /* Gelenk-basierte, flüssige Athleten-Animationen */
+    @keyframes jj-arm-l {
+      0%, 100% { transform: rotate(22deg); }
+      50% { transform: rotate(150deg); }
+    }
+    @keyframes jj-arm-r {
+      0%, 100% { transform: rotate(-22deg); }
+      50% { transform: rotate(-150deg); }
+    }
+    @keyframes jj-leg-l {
+      0%, 100% { transform: rotate(4deg); }
+      50% { transform: rotate(22deg); }
+    }
+    @keyframes jj-leg-r {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(-22deg); }
+    }
+    @keyframes body-hop {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes hk-leg-l {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-72deg); }
+    }
+    @keyframes hk-leg-r {
+      0%, 100% { transform: rotate(-72deg); }
+      50% { transform: rotate(0deg); }
+    }
+    @keyframes hk-arm-l {
+      0%, 100% { transform: rotate(35deg); }
+      50% { transform: rotate(-42deg); }
+    }
+    @keyframes hk-arm-r {
+      0%, 100% { transform: rotate(-42deg); }
+      50% { transform: rotate(35deg); }
+    }
+    @keyframes sq-torso {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(24px) rotate(14deg); }
+    }
+    @keyframes sq-arms {
+      0%, 100% { transform: rotate(10deg); }
+      50% { transform: rotate(-68deg); }
+    }
+    @keyframes mc-leg-a {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-38deg); }
+    }
+    @keyframes mc-leg-b {
+      0%, 100% { transform: rotate(-38deg); }
+      50% { transform: rotate(0deg); }
+    }
+    @keyframes box-punch-l {
+      0%, 40%, 100% { transform: translateX(0px); }
+      20% { transform: translateX(30px); }
+    }
+    @keyframes box-punch-r {
+      0%, 50%, 100% { transform: translateX(0px); }
+      75% { transform: translateX(34px); }
+    }
+    @keyframes rest-breath {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      50% { transform: scale(1.02) translateY(-3px); }
+    }
+
+    /* Konfetti Layer */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .safe-bottom {
+      padding-bottom: calc(env(safe-area-inset-bottom, 12px) + 5.6rem);
+    }
+
+    /* Sanfter Übergang im Lektions-Modus */
+    @keyframes slide-in-right {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .step-enter {
+      animation: slide-in-right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Konfetti Layer -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Kompakte Statusleiste oben -->
+  <header class="sticky top-0 z-30 bg-white border-b-2 border-duo-border">
+    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Streak -->
+      <div class="flex items-center gap-1.5 bg-orange-50 border-2 border-orange-200 rounded-2xl px-3 py-1.5">
+        <svg class="w-5 h-5 text-duo-orange" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2c.5 3.5-2 5.5-2 9a4 4 0 008 0c0-2-1-3.5-2-4.5.5 2-.5 3-1.5 3-.5-3-1-5.5-2.5-7.5zM12 22a7 7 0 01-7-7c0-4.2 3.2-7.5 6.3-11.1.3-.4.9-.2.9.3 0 2.5 1.8 4 2.8 5.3C16.8 11.4 19 13 19 15a7 7 0 01-7 7z"/>
+        </svg>
+        <span id="statStreak" class="font-black text-duo-orange text-base leading-none">0</span>
+      </div>
+
+      <!-- XP -->
+      <div class="flex items-center gap-1.5 bg-yellow-50 border-2 border-yellow-200 rounded-2xl px-3 py-1.5">
+        <svg class="w-5 h-5 text-duo-yellow" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 6.8L12 17.5 5.8 20.8 7 14 2 9.2l7.1-.9L12 2z"/>
+        </svg>
+        <span id="statXP" class="font-black text-amber-600 text-base leading-none">0 XP</span>
+      </div>
+
+      <!-- Tage-Fortschritt -->
+      <div class="flex items-center gap-1.5 bg-sky-50 border-2 border-sky-200 rounded-2xl px-3 py-1.5">
+        <span class="text-sm leading-none">💪</span>
+        <span id="statDaysHeader" class="font-black text-duo-blueDark text-base leading-none">0/22</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hauptbereich -->
+  <main class="flex-1 w-full max-w-lg mx-auto px-4 pt-4 safe-bottom">
+
+    <!-- Toast Banner -->
+    <div id="toastBanner" class="hidden fixed top-16 left-4 right-4 z-50 max-w-md mx-auto">
+      <div class="bg-white border-2 border-duo-green rounded-2xl p-3.5 shadow-xl flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-lime-100 text-duo-greenDark flex items-center justify-center font-black text-lg shrink-0">✓</div>
+        <div class="flex-1 min-w-0">
+          <p id="toastTitle" class="font-extrabold text-sm text-duo-text"></p>
+          <p id="toastMsg" class="text-xs text-duo-muted font-semibold"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: PFAD (22-TAGE DUOLINGO-PFAD)                                 -->
+    <!-- =================================================================== -->
+    <section id="tabPath" class="space-y-5">
+
+      <!-- Maskottchen & Sprechblase -->
+      <div class="bg-white border-2 border-duo-border rounded-3xl p-4 flex items-center gap-3.5 shadow-sm">
+        <div class="mascot-float shrink-0">
+          <svg width="78" height="78" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Dein Trainings-Buddy">
+            <ellipse cx="22" cy="20" rx="9" ry="11" transform="rotate(-18 22 20)" fill="#FFC800"/>
+            <ellipse cx="58" cy="20" rx="9" ry="11" transform="rotate(18 58 20)" fill="#FFC800"/>
+            <ellipse cx="22" cy="21" rx="5" ry="6" transform="rotate(-18 22 21)" fill="#FF9600"/>
+            <ellipse cx="58" cy="21" rx="5" ry="6" transform="rotate(18 58 21)" fill="#FF9600"/>
+            <circle cx="40" cy="44" r="28" fill="#58CC02"/>
+            <ellipse cx="40" cy="52" rx="18" ry="14" fill="#89E219"/>
+            <path d="M14 34 Q40 26 66 34 L65 40 Q40 32 15 40 Z" fill="#1CB0F6"/>
+            <rect x="34" y="29" width="12" height="7" rx="3" fill="#FFFFFF"/>
+            <circle cx="30" cy="45" r="4.5" fill="#FFFFFF"/>
+            <circle cx="50" cy="45" r="4.5" fill="#FFFFFF"/>
+            <circle cx="31" cy="45" r="2.3" fill="#3C3C3C"/>
+            <circle cx="51" cy="45" r="2.3" fill="#3C3C3C"/>
+            <circle cx="31.8" cy="44" r="0.9" fill="#FFFFFF"/>
+            <circle cx="51.8" cy="44" r="0.9" fill="#FFFFFF"/>
+            <ellipse cx="22" cy="51" rx="4" ry="2.5" fill="#FF9600" opacity="0.45"/>
+            <ellipse cx="58" cy="51" rx="4" ry="2.5" fill="#FF9600" opacity="0.45"/>
+            <path d="M34 54 Q40 60 46 54" stroke="#3C3C3C" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            <path d="M14 54 Q6 48 9 41" stroke="#46A302" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="flex-1 bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 relative">
+          <div class="w-3 h-3 bg-sky-50 border-l-2 border-b-2 border-sky-200 rotate-45 absolute -left-2 top-1/2 -translate-y-1/2"></div>
+          <p id="mascotSpeech" class="text-sm font-extrabold text-duo-text leading-snug">
+            Schön, dass du da bist! Heute wird geschwitzt – ich feuere dich bei jeder Übung an!
+          </p>
+        </div>
+      </div>
+
+      <!-- Überschrift der Etappe -->
+      <div class="bg-duo-blue text-white rounded-3xl p-4 border-b-4 border-duo-blueDark flex items-center justify-between">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider opacity-90">23.12.2026 – 13.01.2027</p>
+          <h1 class="text-xl font-black mt-0.5">Bewegungsreise</h1>
+          <p class="text-xs font-bold opacity-90 mt-0.5">20 Min. Power-Training pro Tag für zu Hause</p>
+        </div>
+        <div class="bg-white/20 rounded-2xl px-3.5 py-2 text-center shrink-0">
+          <span id="journeyDonePill" class="font-black text-base">0/22</span>
+        </div>
+      </div>
+
+      <!-- Geschlängelter vertikaler Pfad -->
+      <div id="pathContainer" class="relative py-4 flex flex-col items-center gap-6">
+        <!-- Per JS gerendert -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: QUESTS, ERFOLGE & ABZEICHEN                                  -->
+    <!-- =================================================================== -->
+    <section id="tabQuests" class="hidden space-y-5">
+
+      <!-- Statistik-Übersicht -->
+      <div class="bg-white border-2 border-duo-border rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-black text-duo-text">Deine Quests & Erfolge</h2>
+            <p class="text-xs font-bold text-duo-muted">Bleib dran – du wirst jeden Tag stärker!</p>
+          </div>
+          <span class="text-3xl">🏆</span>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-extrabold mb-1.5">
+            <span class="text-duo-muted">Fortschritt durch die 22 Tage</span>
+            <span class="text-duo-greenDark"><span id="achDone">0</span> / 22 (<span id="achPct">0</span>%)</span>
+          </div>
+          <div class="w-full h-4 bg-duo-border rounded-full overflow-hidden">
+            <div id="achBar" class="h-full bg-duo-green rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 pt-1">
+          <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3 text-center">
+            <p id="achStreak" class="text-2xl font-black text-duo-orange">0</p>
+            <p class="text-[11px] font-extrabold text-duo-muted">Tage-Serie</p>
+          </div>
+          <div class="bg-yellow-50 border-2 border-yellow-200 rounded-2xl p-3 text-center">
+            <p id="achXP" class="text-2xl font-black text-amber-600">0</p>
+            <p class="text-[11px] font-extrabold text-duo-muted">Gesamt-XP</p>
+          </div>
+          <div class="bg-lime-50 border-2 border-lime-200 rounded-2xl p-3 text-center">
+            <p id="achMinutes" class="text-2xl font-black text-duo-greenDark">0</p>
+            <p class="text-[11px] font-extrabold text-duo-muted">Power-Min.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tages-Quests -->
+      <div class="bg-white border-2 border-duo-border rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-black text-duo-text">Aktive Quests</h3>
+          <span class="text-xs font-black text-duo-blue bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-xl">Bonus-XP</span>
+        </div>
+        <div id="questsList" class="space-y-3">
+          <!-- Per JS gerendert -->
+        </div>
+      </div>
+
+      <!-- Abzeichen Liste -->
+      <div class="bg-white border-2 border-duo-border rounded-3xl p-5 space-y-3">
+        <h3 class="text-base font-black text-duo-text">Deine Abzeichen</h3>
+        <div id="badgesList" class="space-y-3">
+          <!-- Per JS gerendert -->
+        </div>
+      </div>
+
+      <!-- Fortschritt zurücksetzen -->
+      <div class="bg-white border-2 border-duo-border rounded-3xl p-5 space-y-3">
+        <h3 class="text-sm font-black text-duo-text">Daten & Neustart</h3>
+        <p class="text-xs font-bold text-duo-muted">Alle deine Erfolge werden automatisch nur auf diesem Gerät gespeichert.</p>
+        <div id="resetBox">
+          <button onclick="askReset()" class="btn-3d btn-white rounded-xl px-4 py-2 text-xs font-extrabold text-duo-red">
+            Fortschritt zurücksetzen
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VOLLBILD DUOLINGO-STYLE LEKTIONS-MODUS (1 ÜBUNG PRO SCHRITT)          -->
+  <!-- ===================================================================== -->
+  <div id="lessonOverlay" class="hidden fixed inset-0 z-50 bg-white flex flex-col">
+    <!-- Top Bar mit X und Fortschrittsbalken -->
+    <div class="px-4 py-3.5 max-w-lg w-full mx-auto flex items-center gap-3 shrink-0">
+      <button onclick="closeLesson()" class="w-10 h-10 rounded-2xl bg-duo-bg hover:bg-duo-border flex items-center justify-center text-duo-muted font-black text-lg shrink-0" aria-label="Training schließen">
+        ✕
+      </button>
+      <div class="flex-1 h-4 bg-duo-border rounded-full overflow-hidden">
+        <div id="lessonProgressBar" class="h-full bg-duo-green rounded-full transition-all duration-300" style="width: 10%"></div>
+      </div>
+      <div class="text-right shrink-0">
+        <span id="lessonStepCounter" class="text-xs font-black text-duo-muted block leading-none">1/10</span>
+        <span id="lessonTotalLeft" class="text-[10px] font-extrabold text-duo-blue block mt-0.5">20:00</span>
+      </div>
+    </div>
+
+    <!-- Scrollbarer Übungs-Inhalt -->
+    <div id="lessonStepBody" class="flex-1 overflow-y-auto px-5 py-2 max-w-lg w-full mx-auto flex flex-col items-center justify-between gap-4 step-enter">
+
+      <!-- Kopfbereich: Tag + Übungsname + Ziel -->
+      <div class="w-full text-center space-y-1">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-duo-blue text-[11px] font-black uppercase tracking-wider">
+          <span id="lessonDayBadge">Tag 1 · Mi 23.12.</span>
+          <span id="lessonIntensityBadge" class="text-duo-orange">• 20 Min.</span>
+        </div>
+        <h2 id="lessonExTitle" class="text-2xl sm:text-3xl font-black text-duo-text leading-tight pt-1">Hampelmänner</h2>
+        <p id="lessonExTarget" class="text-base font-extrabold text-duo-greenDark">2:00 Min. · Zügiges Tempo</p>
+      </div>
+
+      <!-- GROSSE REALISTISCHE ATHLETEN-ILLUSTRATION -->
+      <div class="w-full max-w-[300px] bg-gradient-to-b from-sky-50 via-white to-lime-50 border-2 border-duo-border rounded-3xl shadow-sm p-2.5 flex flex-col items-center gap-1.5">
+        <div class="w-full flex items-center justify-between px-1">
+          <span class="text-[10px] font-black uppercase tracking-wider text-duo-muted">Vorführung</span>
+          <span id="lessonPhaseBadge" class="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-100 text-duo-blueDark">Startposition</span>
+        </div>
+        <canvas id="athleteCanvas" class="w-full h-[210px] block rounded-2xl"></canvas>
+        <p id="lessonMotionCaption" class="text-[11px] font-extrabold text-duo-muted text-center leading-tight">
+          Start ↔ Ziel: Arme &amp; Beine gleichzeitig öffnen und schließen
+        </p>
+      </div>
+
+      <!-- Coach-Tipp -->
+      <div class="w-full max-w-[340px] bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 flex items-start gap-2.5">
+        <span class="text-lg leading-none shrink-0">💡</span>
+        <p id="lessonCoachTip" class="text-xs font-extrabold text-duo-text leading-snug"></p>
+      </div>
+
+      <!-- Übungs-Timer -->
+      <div class="w-full max-w-[340px] bg-duo-bg border-2 border-duo-border rounded-2xl p-3 flex items-center justify-between gap-2">
+        <div>
+          <p class="text-[10px] font-black uppercase tracking-wider text-duo-muted">Runden-Timer</p>
+          <p id="stepTimerDisplay" class="text-2xl font-black text-duo-text tabular-nums leading-none mt-0.5">01:00</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="stepTimerBtn" onclick="toggleStepTimer()" class="btn-3d btn-blue rounded-2xl px-5 py-3 text-sm font-black">
+            Start
+          </button>
+          <button onclick="resetStepTimer()" class="btn-3d btn-white rounded-2xl px-3 py-3 text-xs font-black" aria-label="Timer zurücksetzen">
+            ↺
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fester Footer Button -->
+    <div class="px-5 py-4 border-t-2 border-duo-border bg-white shrink-0">
+      <div class="max-w-lg w-full mx-auto">
+        <button id="lessonNextBtn" onclick="nextLessonStep()" class="w-full btn-3d btn-green rounded-2xl py-4 font-black text-lg tracking-wide">
+          Fertig! Weiter
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GLÜCKWUNSCH-POPUP NACH ABSCHLUSS                                      -->
+  <!-- ===================================================================== -->
+  <div id="congratsModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center space-y-4 border-b-8 border-duo-border shadow-2xl">
+      <div class="text-6xl">🎉</div>
+      <h2 class="text-2xl font-black text-duo-greenDark">Fantastisch gekämpft!</h2>
+      <p id="congratsText" class="text-sm font-bold text-duo-text leading-relaxed">
+        Du hast heute volle 20 Minuten durchgezogen! Ich bin mega stolz auf dich.
+      </p>
+      <div class="flex items-center justify-center gap-3 flex-wrap">
+        <div class="bg-yellow-50 border-2 border-yellow-200 rounded-2xl py-2 px-4 inline-flex items-center gap-1.5 font-black text-amber-600 text-base">
+          ⭐ +100 XP
+        </div>
+        <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl py-2 px-4 inline-flex items-center gap-1.5 font-black text-duo-orange text-base">
+          🔥 Serie: <span id="congratsStreak">1</span>
+        </div>
+      </div>
+      <button onclick="closeCongratsModal()" class="w-full btn-3d btn-green rounded-2xl py-3.5 font-black text-base">
+        Weiter zum Pfad
+      </button>
+    </div>
+  </div>
+
+  <!-- Untere Navigationsleiste (NUR 2 TABS: PFAD & QUESTS) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white border-t-2 border-duo-border">
+    <div class="max-w-lg mx-auto grid grid-cols-2 gap-2 px-4 py-2">
+      <button id="navPath" onclick="switchTab('path')" class="flex flex-col items-center justify-center py-2 rounded-2xl bg-sky-50 border-2 border-sky-200 text-duo-blue">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+        </svg>
+        <span class="text-xs font-black mt-0.5">Pfad</span>
+      </button>
+
+      <button id="navQuests" onclick="switchTab('quests')" class="flex flex-col items-center justify-center py-2 rounded-2xl border-2 border-transparent text-duo-muted">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+        </svg>
+        <span class="text-xs font-black mt-0.5">Quests</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // 1. REALISTISCHE CANVAS-ATHLETEN-ANIMATION (KEYFRAME-INTERPOLATION)
+    // =========================================================================
+    const ATHLETE_COLORS = {
+      skinFront: '#F4C49C',
+      skinBack: '#D1996E',
+      hair: '#3A261E',
+      shirtFront: '#1CB0F6',
+      shirtBack: '#1484B8',
+      shortsFront: '#334155',
+      shortsBack: '#1E293B',
+      shoeFront: '#58CC02',
+      shoeBack: '#3F9600',
+      sole: '#FFFFFF',
+      glove: '#FF4B4B',
+      mat: '#CBD5E1',
+      floor: '#E2E8F0',
+      arrow: '#FF9600'
+    };
+
+    const POSE_CAPTIONS = {
+      jacks: 'Start ↔ Ziel: Arme & Beine gleichzeitig öffnen und schließen',
+      highknees: 'Start ↔ Ziel: Knie abwechselnd kraftvoll bis zur Hüfte ziehen',
+      squat: 'Start ↔ Ziel: Po tief nach hinten setzen & wieder hochdrücken',
+      jump_squat: 'Start ↔ Ziel: Tief in die Hocke gehen & explosiv nach oben springen',
+      climber: 'Start ↔ Ziel: In der Liegestütz-Position Knie schnell zur Brust ziehen',
+      burpee: 'Start ↔ Ziel: Hände zum Boden, Beine zurück & mit Sprung hoch',
+      boxing: 'Start ↔ Ziel: Locker federn & abwechselnd kraftvoll nach vorne boxen',
+      lunge: 'Start ↔ Ziel: Großer Schritt nach vorne, hinteres Knie tief senken',
+      skater: 'Start ↔ Ziel: Kraftvoll von links nach rechts springen & abfangen',
+      crunch: 'Start ↔ Ziel: Ellenbogen abwechselnd zum gegenüberliegenden Knie',
+      plank_jack: 'Start ↔ Ziel: Im Stütz Füße schnell auf und wieder zusammenspringen',
+      pushup_tap: 'Start ↔ Ziel: Tief absenken, hochdrücken & kurz die Schulter tippen',
+      arm_circles: 'Start ↔ Ziel: Arme gestreckt in großen Kreisen nach vorne & hinten',
+      plank: 'Start ↔ Ziel: Körper gerade wie ein Brett halten & Bauch anspannen',
+      rest: 'Durchatmen: Locker ausschütteln & einen kleinen Schluck Wasser trinken'
+    };
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function lerpPose(p1, p2, t) {
+      const out = {};
+      for (const k of Object.keys(p1)) {
+        out[k] = [lerp(p1[k][0], p2[k][0], t), lerp(p1[k][1], p2[k][1], t)];
+      }
+      return out;
+    }
+
+    function drawLimb(ctx, a, b, width, color) {
+      ctx.beginPath();
+      ctx.moveTo(a[0], a[1]);
+      ctx.lineTo(b[0], b[1]);
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = color;
+      ctx.stroke();
+    }
+
+    function drawSneaker(ctx, ankle, angle, color) {
+      ctx.save();
+      ctx.translate(ankle[0], ankle[1]);
+      ctx.rotate(angle);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.roundRect(-8, -5, 22, 11, 5);
+      ctx.fill();
+      ctx.fillStyle = ATHLETE_COLORS.sole;
+      ctx.beginPath();
+      ctx.roundRect(-8, 3, 22, 3.5, 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawDashedArrow(ctx, x1, y1, x2, y2) {
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = ATHLETE_COLORS.arrow;
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      ctx.fillStyle = ATHLETE_COLORS.arrow;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - 8 * Math.cos(angle - 0.5), y2 - 8 * Math.sin(angle - 0.5));
+      ctx.lineTo(x2 - 8 * Math.cos(angle + 0.5), y2 - 8 * Math.sin(angle + 0.5));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function getKeyframes(type) {
+      const standing = {
+        head: [140, 38], neck: [140, 56], shL: [122, 66], shR: [158, 66],
+        elL: [110, 94], handL: [106, 122], elR: [170, 94], handR: [174, 122],
+        hipL: [130, 116], hipR: [150, 116],
+        kneeL: [128, 150], footL: [126, 182],
+        kneeR: [152, 150], footR: [154, 182]
+      };
+
+      const frames = {
+        jacks: {
+          speed: 0.75,
+          arrows: (ctx, p) => {
+            if (p < 0.5) {
+              drawDashedArrow(ctx, 102, 108, 92, 42);
+              drawDashedArrow(ctx, 178, 108, 188, 42);
+            } else {
+              drawDashedArrow(ctx, 94, 42, 104, 108);
+              drawDashedArrow(ctx, 186, 42, 176, 108);
+            }
+          },
+          a: standing,
+          b: {
+            head: [140, 28], neck: [140, 46], shL: [122, 56], shR: [158, 56],
+            elL: [98, 34], handL: [116, 14], elR: [182, 34], handR: [164, 14],
+            hipL: [130, 106], hipR: [150, 106],
+            kneeL: [110, 142], footL: [94, 178],
+            kneeR: [170, 142], footR: [186, 178]
+          }
+        },
+        highknees: {
+          speed: 0.65,
+          arrows: (ctx) => drawDashedArrow(ctx, 178, 145, 178, 102),
+          a: {
+            head: [140, 36], neck: [140, 54], shL: [124, 64], shR: [156, 64],
+            elL: [108, 90], handL: [122, 82], elR: [166, 86], handR: [158, 112],
+            hipL: [132, 114], hipR: [148, 114],
+            kneeL: [130, 148], footL: [128, 182],
+            kneeR: [174, 108], footR: [168, 146]
+          },
+          b: {
+            head: [140, 36], neck: [140, 54], shL: [124, 64], shR: [156, 64],
+            elL: [114, 86], handL: [122, 112], elR: [172, 90], handR: [158, 82],
+            hipL: [132, 114], hipR: [148, 114],
+            kneeL: [106, 108], footL: [112, 146],
+            kneeR: [150, 148], footR: [152, 182]
+          }
+        },
+        squat: {
+          speed: 1.0,
+          arrows: (ctx) => drawDashedArrow(ctx, 88, 92, 88, 134),
+          a: {
+            head: [146, 38], neck: [142, 56], shL: [134, 66], shR: [148, 66],
+            elL: [152, 88], handL: [172, 92], elR: [164, 88], handR: [184, 92],
+            hipL: [134, 116], hipR: [146, 116],
+            kneeL: [138, 150], footL: [136, 182],
+            kneeR: [150, 150], footR: [148, 182]
+          },
+          b: {
+            head: [152, 66], neck: [144, 84], shL: [134, 94], shR: [148, 94],
+            elL: [168, 90], handL: [198, 84], elR: [176, 94], handR: [206, 88],
+            hipL: [106, 134], hipR: [118, 134],
+            kneeL: [150, 144], footL: [136, 182],
+            kneeR: [162, 144], footR: [148, 182]
+          }
+        },
+        jump_squat: {
+          speed: 0.9,
+          arrows: (ctx) => drawDashedArrow(ctx, 212, 135, 212, 52),
+          a: {
+            head: [152, 66], neck: [144, 84], shL: [134, 94], shR: [148, 94],
+            elL: [164, 102], handL: [186, 108], elR: [174, 102], handR: [196, 108],
+            hipL: [108, 134], hipR: [120, 134],
+            kneeL: [150, 144], footL: [136, 182],
+            kneeR: [162, 144], footR: [148, 182]
+          },
+          b: {
+            head: [140, 26], neck: [140, 44], shL: [128, 54], shR: [152, 54],
+            elL: [124, 30], handL: [126, 10], elR: [156, 30], handR: [154, 10],
+            hipL: [132, 98], hipR: [148, 98],
+            kneeL: [130, 130], footL: [126, 158],
+            kneeR: [150, 130], footR: [154, 158]
+          }
+        },
+        climber: {
+          speed: 0.65,
+          mat: true,
+          arrows: (ctx) => drawDashedArrow(ctx, 104, 142, 154, 132),
+          a: {
+            head: [216, 86], neck: [198, 94], shL: [184, 100], shR: [194, 104],
+            elL: [184, 136], handL: [184, 174], elR: [194, 138], handR: [196, 174],
+            hipL: [118, 114], hipR: [124, 120],
+            kneeL: [84, 146], footL: [54, 174],
+            kneeR: [152, 132], footR: [128, 162]
+          },
+          b: {
+            head: [216, 86], neck: [198, 94], shL: [184, 100], shR: [194, 104],
+            elL: [184, 136], handL: [184, 174], elR: [194, 138], handR: [196, 174],
+            hipL: [118, 114], hipR: [124, 120],
+            kneeL: [150, 132], footL: [126, 162],
+            kneeR: [84, 146], footR: [54, 174]
+          }
+        },
+        plank_jack: {
+          speed: 0.75,
+          mat: true,
+          arrows: (ctx) => drawDashedArrow(ctx, 56, 160, 34, 144),
+          a: {
+            head: [214, 90], neck: [196, 98], shL: [182, 104], shR: [192, 108],
+            elL: [182, 140], handL: [182, 174], elR: [192, 142], handR: [194, 174],
+            hipL: [118, 118], hipR: [122, 124],
+            kneeL: [82, 146], footL: [54, 174],
+            kneeR: [86, 148], footR: [58, 176]
+          },
+          b: {
+            head: [214, 86], neck: [196, 94], shL: [182, 100], shR: [192, 104],
+            elL: [182, 138], handL: [182, 174], elR: [192, 140], handR: [194, 174],
+            hipL: [116, 108], hipR: [124, 114],
+            kneeL: [72, 128], footL: [36, 148],
+            kneeR: [86, 146], footR: [66, 176]
+          }
+        },
+        pushup_tap: {
+          speed: 1.0,
+          mat: true,
+          arrows: (ctx) => drawDashedArrow(ctx, 198, 152, 176, 102),
+          a: {
+            head: [214, 112], neck: [196, 120], shL: [182, 124], shR: [192, 128],
+            elL: [164, 142], handL: [180, 174], elR: [176, 146], handR: [194, 174],
+            hipL: [118, 138], hipR: [122, 144],
+            kneeL: [84, 156], footL: [54, 174],
+            kneeR: [86, 158], footR: [56, 176]
+          },
+          b: {
+            head: [214, 86], neck: [196, 94], shL: [182, 100], shR: [192, 104],
+            elL: [182, 138], handL: [182, 174], elR: [204, 118], handR: [184, 100],
+            hipL: [118, 114], hipR: [124, 120],
+            kneeL: [84, 144], footL: [54, 174],
+            kneeR: [86, 146], footR: [58, 176]
+          }
+        },
+        burpee: {
+          speed: 1.0,
+          mat: true,
+          arrows: (ctx) => drawDashedArrow(ctx, 224, 146, 224, 52),
+          a: {
+            head: [206, 100], neck: [188, 108], shL: [174, 112], shR: [184, 116],
+            elL: [174, 144], handL: [176, 174], elR: [184, 146], handR: [188, 174],
+            hipL: [114, 122], hipR: [120, 128],
+            kneeL: [82, 148], footL: [54, 174],
+            kneeR: [86, 150], footR: [58, 176]
+          },
+          b: {
+            head: [140, 26], neck: [140, 44], shL: [126, 54], shR: [154, 54],
+            elL: [122, 30], handL: [124, 10], elR: [158, 30], handR: [156, 10],
+            hipL: [132, 98], hipR: [148, 98],
+            kneeL: [130, 130], footL: [126, 160],
+            kneeR: [150, 130], footR: [154, 160]
+          }
+        },
+        boxing: {
+          speed: 0.6,
+          gloves: true,
+          arrows: (ctx) => drawDashedArrow(ctx, 176, 68, 228, 68),
+          a: {
+            head: [134, 38], neck: [132, 56], shL: [120, 66], shR: [144, 66],
+            elL: [136, 90], handL: [162, 66], elR: [150, 92], handR: [170, 74],
+            hipL: [122, 116], hipR: [140, 116],
+            kneeL: [108, 150], footL: [98, 182],
+            kneeR: [156, 150], footR: [166, 182]
+          },
+          b: {
+            head: [138, 38], neck: [136, 56], shL: [122, 66], shR: [148, 66],
+            elL: [138, 86], handL: [156, 70], elR: [184, 68], handR: [222, 66],
+            hipL: [124, 116], hipR: [142, 116],
+            kneeL: [108, 150], footL: [98, 182],
+            kneeR: [158, 150], footR: [168, 182]
+          }
+        },
+        lunge: {
+          speed: 1.0,
+          arrows: (ctx) => drawDashedArrow(ctx, 88, 90, 88, 136),
+          a: {
+            head: [140, 38], neck: [140, 56], shL: [128, 66], shR: [152, 66],
+            elL: [116, 92], handL: [128, 112], elR: [162, 92], handR: [150, 112],
+            hipL: [132, 114], hipR: [148, 114],
+            kneeL: [112, 146], footL: [96, 182],
+            kneeR: [162, 146], footR: [176, 182]
+          },
+          b: {
+            head: [140, 58], neck: [140, 76], shL: [128, 86], shR: [152, 86],
+            elL: [116, 110], handL: [132, 118], elR: [162, 110], handR: [148, 118],
+            hipL: [132, 128], hipR: [148, 128],
+            kneeL: [104, 168], footL: [72, 178],
+            kneeR: [182, 138], footR: [180, 182]
+          }
+        },
+        skater: {
+          speed: 0.85,
+          arrows: (ctx) => drawDashedArrow(ctx, 90, 96, 190, 96),
+          a: {
+            head: [108, 48], neck: [110, 66], shL: [98, 76], shR: [122, 76],
+            elL: [84, 98], handL: [76, 114], elR: [138, 96], handR: [154, 86],
+            hipL: [102, 118], hipR: [118, 118],
+            kneeL: [92, 152], footL: [86, 182],
+            kneeR: [132, 144], footR: [148, 164]
+          },
+          b: {
+            head: [172, 48], neck: [170, 66], shL: [158, 76], shR: [182, 76],
+            elL: [142, 96], handL: [126, 86], elR: [196, 98], handR: [204, 114],
+            hipL: [162, 118], hipR: [178, 118],
+            kneeL: [148, 144], footL: [132, 164],
+            kneeR: [188, 152], footR: [194, 182]
+          }
+        },
+        crunch: {
+          speed: 0.9,
+          mat: true,
+          arrows: (ctx) => drawDashedArrow(ctx, 94, 118, 134, 112),
+          a: {
+            head: [66, 128], neck: [84, 138], shL: [88, 144], shR: [96, 146],
+            elL: [102, 126], handL: [78, 122], elR: [110, 128], handR: [84, 124],
+            hipL: [138, 158], hipR: [144, 162],
+            kneeL: [154, 122], footL: [184, 124],
+            kneeR: [186, 144], footR: [222, 136]
+          },
+          b: {
+            head: [78, 116], neck: [94, 130], shL: [98, 138], shR: [106, 140],
+            elL: [112, 122], handL: [88, 114], elR: [144, 120], handR: [100, 114],
+            hipL: [138, 158], hipR: [144, 162],
+            kneeL: [186, 144], footL: [222, 136],
+            kneeR: [152, 122], footR: [182, 124]
+          }
+        },
+        arm_circles: {
+          speed: 0.95,
+          arrows: (ctx) => drawDashedArrow(ctx, 90, 56, 108, 36),
+          a: {
+            head: [140, 38], neck: [140, 56], shL: [122, 66], shR: [158, 66],
+            elL: [92, 64], handL: [66, 62], elR: [188, 64], handR: [214, 62],
+            hipL: [130, 116], hipR: [150, 116],
+            kneeL: [128, 150], footL: [126, 182],
+            kneeR: [152, 150], footR: [154, 182]
+          },
+          b: {
+            head: [140, 38], neck: [140, 56], shL: [122, 66], shR: [158, 66],
+            elL: [96, 46], handL: [76, 32], elR: [184, 46], handR: [204, 32],
+            hipL: [130, 116], hipR: [150, 116],
+            kneeL: [128, 150], footL: [126, 182],
+            kneeR: [152, 150], footR: [154, 182]
+          }
+        },
+        plank: {
+          speed: 1.8,
+          mat: true,
+          arrows: null,
+          a: {
+            head: [216, 118], neck: [198, 124], shL: [186, 128], shR: [194, 132],
+            elL: [184, 168], handL: [204, 168], elR: [192, 170], handR: [212, 170],
+            hipL: [118, 134], hipR: [124, 140],
+            kneeL: [84, 152], footL: [54, 172],
+            kneeR: [86, 154], footR: [56, 174]
+          },
+          b: {
+            head: [216, 116], neck: [198, 122], shL: [186, 126], shR: [194, 130],
+            elL: [184, 168], handL: [204, 168], elR: [192, 170], handR: [212, 170],
+            hipL: [118, 132], hipR: [124, 138],
+            kneeL: [84, 150], footL: [54, 172],
+            kneeR: [86, 152], footR: [56, 174]
+          }
+        },
+        rest: {
+          speed: 1.8,
+          bottle: true,
+          arrows: null,
+          a: {
+            head: [140, 38], neck: [140, 56], shL: [122, 66], shR: [158, 66],
+            elL: [104, 88], handL: [118, 108], elR: [176, 86], handR: [158, 62],
+            hipL: [130, 116], hipR: [150, 116],
+            kneeL: [128, 150], footL: [126, 182],
+            kneeR: [152, 150], footR: [154, 182]
+          },
+          b: {
+            head: [140, 36], neck: [140, 54], shL: [122, 64], shR: [158, 64],
+            elL: [104, 86], handL: [118, 106], elR: [174, 78], handR: [152, 48],
+            hipL: [130, 114], hipR: [150, 114],
+            kneeL: [128, 148], footL: [126, 182],
+            kneeR: [152, 148], footR: [154, 182]
+          }
+        }
+      };
+
+      return frames[type] || frames.jacks;
+    }
+
+    let currentPoseType = 'jacks';
+    let animRafId = null;
+
+    function drawAthleteFrame(timestamp) {
+      const canvas = document.getElementById('athleteCanvas');
+      if (!canvas) return;
+      const overlay = document.getElementById('lessonOverlay');
+      if (overlay && overlay.classList.contains('hidden')) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) {
+        animRafId = requestAnimationFrame(drawAthleteFrame);
+        return;
+      }
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      // Auf 280x200 Koordinaten skalieren
+      const scale = Math.min(rect.width / 280, rect.height / 200);
+      const offsetX = (rect.width - 280 * scale) / 2;
+      const offsetY = (rect.height - 200 * scale) / 2;
+      ctx.translate(offsetX, offsetY);
+      ctx.scale(scale, scale);
+
+      const kf = getKeyframes(currentPoseType);
+      const rawPhase = ((timestamp / 1000) / kf.speed) % 2;
+      const t = rawPhase <= 1 ? rawPhase : 2 - rawPhase;
+      // Smooth easing
+      const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const p = lerpPose(kf.a, kf.b, ease);
+
+      // Phase Badge aktualisieren
+      const badge = document.getElementById('lessonPhaseBadge');
+      if (badge) {
+        if (currentPoseType === 'rest') {
+          badge.textContent = 'Trinkpause';
+          badge.className = 'text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+        } else if (ease < 0.5) {
+          badge.textContent = 'Startposition';
+          badge.className = 'text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-100 text-duo-blueDark';
+        } else {
+          badge.textContent = 'Zielposition';
+          badge.className = 'text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-lime-100 text-duo-greenDark';
+        }
+      }
+
+      // Boden & Matte
+      ctx.strokeStyle = ATHLETE_COLORS.floor;
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(22, 186);
+      ctx.lineTo(258, 186);
+      ctx.stroke();
+
+      if (kf.mat) {
+        ctx.fillStyle = '#CBD5E1';
+        ctx.beginPath();
+        ctx.roundRect(36, 178, 208, 8, 4);
+        ctx.fill();
+      }
+
+      // Dynamischer Schatten
+      const midX = (p.hipL[0] + p.hipR[0]) / 2;
+      const footAvgY = (p.footL[1] + p.footR[1]) / 2;
+      const shadowScale = Math.max(0.65, 1 - (182 - footAvgY) / 140);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.12)';
+      ctx.beginPath();
+      ctx.ellipse(midX, 186, 48 * shadowScale, 6.5 * shadowScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bewegungs-Pfeile (dezent im Hintergrund)
+      if (kf.arrows) kf.arrows(ctx, ease);
+
+      // 1) HINTERE GLIEDMASSEN (dunkler schattiert für Tiefenwirkung)
+      drawLimb(ctx, p.hipL, p.kneeL, 14, ATHLETE_COLORS.shortsBack);
+      drawLimb(ctx, p.kneeL, p.footL, 12, ATHLETE_COLORS.skinBack);
+      drawSneaker(ctx, p.footL, 0, ATHLETE_COLORS.shoeBack);
+      drawLimb(ctx, p.shL, p.elL, 11, ATHLETE_COLORS.shirtBack);
+      drawLimb(ctx, p.elL, p.handL, 10, ATHLETE_COLORS.skinBack);
+      ctx.fillStyle = kf.gloves ? ATHLETE_COLORS.glove : ATHLETE_COLORS.skinBack;
+      ctx.beginPath();
+      ctx.arc(p.handL[0], p.handL[1], kf.gloves ? 8.5 : 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 2) OBERKÖRPER (T-Shirt / Hoodie) & SHORTS
+      ctx.beginPath();
+      ctx.moveTo(p.shL[0] - 4, p.shL[1]);
+      ctx.lineTo(p.shR[0] + 4, p.shR[1]);
+      ctx.lineTo(p.hipR[0] + 4, p.hipR[1] + 2);
+      ctx.lineTo(p.hipL[0] - 4, p.hipL[1] + 2);
+      ctx.closePath();
+      ctx.fillStyle = ATHLETE_COLORS.shirtFront;
+      ctx.fill();
+
+      // Shorts
+      ctx.beginPath();
+      ctx.moveTo(p.hipL[0] - 5, p.hipL[1] - 4);
+      ctx.lineTo(p.hipR[0] + 5, p.hipR[1] - 4);
+      ctx.lineTo(p.hipR[0] + 6, p.hipR[1] + 16);
+      ctx.lineTo(p.hipL[0] - 6, p.hipL[1] + 16);
+      ctx.closePath();
+      ctx.fillStyle = ATHLETE_COLORS.shortsFront;
+      ctx.fill();
+
+      // 3) KOPF & HAARE
+      drawLimb(ctx, p.neck, p.head, 11, ATHLETE_COLORS.skinBack);
+      ctx.fillStyle = ATHLETE_COLORS.skinFront;
+      ctx.beginPath();
+      ctx.arc(p.head[0], p.head[1], 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = ATHLETE_COLORS.hair;
+      ctx.beginPath();
+      ctx.arc(p.head[0], p.head[1] - 3, 14.2, Math.PI * 1.02, Math.PI * 1.98);
+      ctx.fill();
+
+      // 4) VORDERE GLIEDMASSEN (hell & kontrastreich)
+      drawLimb(ctx, p.hipR, p.kneeR, 14, ATHLETE_COLORS.shortsFront);
+      drawLimb(ctx, p.kneeR, p.footR, 12, ATHLETE_COLORS.skinFront);
+      drawSneaker(ctx, p.footR, 0, ATHLETE_COLORS.shoeFront);
+      drawLimb(ctx, p.shR, p.elR, 11, ATHLETE_COLORS.shirtFront);
+      drawLimb(ctx, p.elR, p.handR, 10, ATHLETE_COLORS.skinFront);
+
+      if (kf.bottle) {
+        ctx.fillStyle = '#1CB0F6';
+        ctx.beginPath();
+        ctx.roundRect(p.handR[0] - 6, p.handR[1] - 18, 12, 22, 4);
+        ctx.fill();
+        ctx.fillStyle = '#0E7490';
+        ctx.beginPath();
+        ctx.roundRect(p.handR[0] - 3, p.handR[1] - 22, 6, 5, 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = kf.gloves ? ATHLETE_COLORS.glove : ATHLETE_COLORS.skinFront;
+      ctx.beginPath();
+      ctx.arc(p.handR[0], p.handR[1], kf.gloves ? 9 : 5.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+      animRafId = requestAnimationFrame(drawAthleteFrame);
+    }
+
+    function startAthleteAnimation(poseType) {
+      currentPoseType = poseType;
+      const cap = document.getElementById('lessonMotionCaption');
+      if (cap) cap.textContent = POSE_CAPTIONS[poseType] || POSE_CAPTIONS.jacks;
+      if (animRafId) cancelAnimationFrame(animRafId);
+      animRafId = requestAnimationFrame(drawAthleteFrame);
+    }
+
+    function stopAthleteAnimation() {
+      if (animRafId) {
+        cancelAnimationFrame(animRafId);
+        animRafId = null;
+      }
+    }
+
+    // =========================================================================
+    // 2. VOLLE 20-MINUTEN-WORKOUTS (20 ABWECHSLUNGSREICHE 1-MINUTEN-RUNDEN!)
+    // =========================================================================
+    const TEMPLATES = [
+      {
+        title: '20 Min. Power-Mix', minutes: 20, icon: '🔥', intensity: '20 Min.',
+        exercises: [
+          { pose: 'arm_circles', name: 'Armkreisen & Aufwärmen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Kreise deine Arme erst klein, dann ganz groß – so werden die Schultern schön locker.' },
+          { pose: 'jacks', name: 'Hampelmänner', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Atme ruhig und schwing die Arme kraftvoll über den Kopf!' },
+          { pose: 'squat', name: 'Kniebeuge-Wippen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Geh tief in die Hocke und wipp leicht mit Spannung in den Beinen.' },
+          { pose: 'boxing', name: 'Schattenboxen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Locker federn und abwechselnd schnell nach vorne boxen!' },
+          { pose: 'rest', name: 'Lockeres Ausschütteln & Trinkpause', sec: 60, target: '1:00 Min. Durchatmen', tip: 'Zwei kleine Schlucke Wasser trinken und Beine locker ausschütteln.' },
+          { pose: 'highknees', name: 'Knie hochziehen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Zieh die Knie im Wechsel schön hoch bis auf Hüfthöhe.' },
+          { pose: 'climber', name: 'Bergsteiger', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Hände unter die Schultern und die Knie zügig zur Brust ziehen.' },
+          { pose: 'lunge', name: 'Ausfallschritte im Sprung', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Oder einfach normale Ausfallschritte im Wechsel – ganz wie es dir passt.' },
+          { pose: 'burpee', name: 'Strecksprünge', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Tief runter, Hände aufsetzen, Beine zurück und mit Sprung wieder hoch!' },
+          { pose: 'rest', name: 'Halbzeit-Trinkpause', sec: 60, target: '1:00 Min. Durchatmen', tip: 'Schon die Hälfte geschafft! Du machst das richtig stark.' },
+          { pose: 'skater', name: 'Skispringer-Sprünge', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Spring kräftig von links nach rechts und fang dich sicher ab.' },
+          { pose: 'pushup_tap', name: 'Liegestütze mit Schulter-Tipp', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Gern auch auf den Knien – Hauptsache sauber und mit Spannung!' },
+          { pose: 'jump_squat', name: 'Sprung-Kniebeugen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Kraftvoll abspringen und weich auf den Fußballen landen.' },
+          { pose: 'crunch', name: 'Fahrrad-Bauchübung', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Linker Ellenbogen zum rechten Knie und umgekehrt – schön kontrolliert.' },
+          { pose: 'rest', name: 'Kurze Trinkpause', sec: 60, target: '1:00 Min. Durchatmen', tip: 'Tief durchatmen – nur noch 5 Minuten bis zum Ziel!' },
+          { pose: 'plank_jack', name: 'Unterarmstütz mit Fuß-Sprung', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Im Stütz die Füße schnell auseinander und wieder zusammen springen.' },
+          { pose: 'boxing', name: 'Schnelles Schattenboxen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Nochmal richtig Gas geben – du bist fast durch!' },
+          { pose: 'highknees', name: 'Sprint auf der Stelle', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Schnelle, kleine Schritte und die Arme aktiv mitschwingen.' },
+          { pose: 'plank', name: 'Unterarmstütz halten', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Bauch fest anspannen und den Körper gerade wie ein Brett halten.' },
+          { pose: 'rest', name: 'Auslockern & Geschafft!', sec: 60, target: '1:00 Min. Cool-down', tip: 'Schultern kreisen, tief atmen – sei stolz auf diese starken 20 Minuten!' }
+        ]
+      },
+      {
+        title: '20 Min. Boxen & Ausdauer', minutes: 20, icon: '🥊', intensity: '20 Min.',
+        exercises: [
+          { pose: 'arm_circles', name: 'Armkreisen & Aufwärmen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Locker starten und die Schultern aufwärmen.' },
+          { pose: 'boxing', name: 'Schattenboxen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Bleib locker auf den Fußballen und schlag gerade nach vorne.' },
+          { pose: 'jacks', name: 'Hampelmänner', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Gleichmäßiges Tempo für einen guten Puls.' },
+          { pose: 'skater', name: 'Skispringer-Sprünge', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Dynamisch von links nach rechts springen.' },
+          { pose: 'rest', name: 'Lockeres Ausschütteln & Trinkpause', sec: 60, target: '1:00 Min. Durchatmen', tip: 'Kurz verschnaufen und einen Schluck Wasser nehmen.' },
+          { pose: 'climber', name: 'Bergsteiger', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Knie schnell und kontrolliert nach vorne ziehen.' },
+          { pose: 'jump_squat', name: 'Sprung-Kniebeugen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Tief runter und explosiv abspringen.' },
+          { pose: 'pushup_tap', name: 'Liegestütze mit Schulter-Tipp', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Starke Arme und fester Bauch!' },
+          { pose: 'highknees', name: 'Knie hochziehen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Knie hoch bis auf Hüfthöhe.' },
+          { pose: 'rest', name: 'Halbzeit-Trinkpause', sec: 60, target: '1:00 Min. Durchatmen', tip: 'Die ersten 10 Minuten sind im Kasten – weiter so!' },
+          { pose: 'lunge', name: 'Ausfallschritte im Sprung', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Weiche Landung und aufrechter Oberkörper.' },
+          { pose: 'crunch', name: 'Fahrrad-Bauchübung', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Aus der Bauchmuskulatur arbeiten, nicht am Nacken ziehen.' },
+          { pose: 'burpee', name: 'Strecksprünge', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Der beste Ganzkörper-Fettverbrenner!' },
+          { pose: 'plank_jack', name: 'Unterarmstütz mit Fuß-Sprung', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Hüfte schön ruhig halten.' },
+          { pose: 'rest', name: 'Kurze Trinkpause', sec: 60, target: '1:00 Min. Durchatmen', tip: 'Letzte Pause vor dem großen Endspurt!' },
+          { pose: 'boxing', name: 'Box-Kombinationen schnell', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Links-rechts im schnellen Wechsel nach vorne.' },
+          { pose: 'squat', name: 'Kniebeuge-Wippen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Unten halten und leicht federn.' },
+          { pose: 'jacks', name: 'Hampelmänner (Endspurt)', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Nochmal alles reingeben!' },
+          { pose: 'plank', name: 'Unterarmstütz halten', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Ruhig atmen und die Spannung genießen.' },
+          { pose: 'rest', name: 'Auslockern & Geschafft!', sec: 60, target: '1:00 Min. Cool-down', tip: 'Richtig stark gemacht – morgen geht es weiter!' }
+        ]
+      },
+      {
+        title: '20 Min. Beine & Fettverbrenner', minutes: 20, icon: '⚡', intensity: '20 Min.',
+        exercises: [
+          { pose: 'arm_circles', name: 'Armkreisen & Aufwärmen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Bereite deinen Körper entspannt auf die 20 Minuten vor.' },
+          { pose: 'squat', name: 'Kniebeuge-Wippen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Tief sitzen und Spannung in den Oberschenkeln spüren.' },
+          { pose: 'highknees', name: 'Knie hochziehen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Zügig und leicht auf den Füßen bleiben.' },
+          { pose: 'lunge', name: 'Ausfallschritte im Sprung', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Im Wechsel – bei Bedarf gern ohne Sprung.' },
+          { pose: 'rest', name: 'Lockeres Ausschütteln & Trinkpause', sec: 60, target: '1:00 Min. Durchatmen', tip: 'Beine lockern und kurz durchatmen.' },
+          { pose: 'skater', name: 'Skispringer-Sprünge', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Seitlich abspringen und sicher stehen.' },
+          { pose: 'climber', name: 'Bergsteiger', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Bauch fest und gleichmäßiges Tempo.' },
+          { pose: 'jump_squat', name: 'Sprung-Kniebeugen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Kraftvoll nach oben abdrücken.' },
+          { pose: 'boxing', name: 'Schattenboxen', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Super Pause für die Beine bei hohem Puls!' },
+          { pose: 'rest', name: 'Halbzeit-Trinkpause', sec: 60, target: '1:00 Min. Durchatmen', tip: 'Halbzeit! Du ziehst das wirklich super durch.' },
+          { pose: 'burpee', name: 'Strecksprünge', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Ruhiger Rhythmus, dafür sauber bis zum Ende.' },
+          { pose: 'jacks', name: 'Hampelmänner', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Gleichmäßig weiteratmen.' },
+          { pose: 'pushup_tap', name: 'Liegestütze mit Schulter-Tipp', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Körper schön gerade halten.' },
+          { pose: 'crunch', name: 'Fahrrad-Bauchübung', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Gegenüberliegenden Ellenbogen und Knie zusammenführen.' },
+          { pose: 'rest', name: 'Kurze Trinkpause', sec: 60, target: '1:00 Min. Durchatmen', tip: 'Noch 5 Minuten – du schaffst das locker!' },
+          { pose: 'plank_jack', name: 'Unterarmstütz mit Fuß-Sprung', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Flott und stabil bleiben.' },
+          { pose: 'lunge', name: 'Ausfallschritte (Tempo)', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Gleichmäßig links und rechts abwechseln.' },
+          { pose: 'highknees', name: 'Knie hochziehen (Finale)', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Alles geben auf den letzten Metern!' },
+          { pose: 'plank', name: 'Unterarmstütz halten', sec: 60, target: '45 Sek. aktiv · 15 Sek. Wechsel', tip: 'Starkes Finale für den ganzen Körper.' },
+          { pose: 'rest', name: 'Auslockern & Geschafft!', sec: 60, target: '1:00 Min. Cool-down', tip: 'Super gemacht! 20 Minuten komplett geschafft.' }
+        ]
+      }
+    ];
+
+    const MASCOT_QUOTES = [
+      'Schön, dass du da bist! Heute wird geschwitzt – ich feuere dich bei jeder Übung an!',
+      'Jeder Tag auf diesem Pfad macht dich stärker, fitter und stolzer auf dich selbst!',
+      'Pausen sind okay – Aufgeben nicht! Du machst das unglaublich gut.',
+      'Dein zukünftiges Ich feiert dich gerade richtig für deinen Einsatz!',
+      'Volle Energie! Schnapp dir ein Glas Wasser und lass uns loslegen.'
+    ];
+
+    const BADGES = [
+      { id: 'first', icon: '🌱', title: 'Erster Schritt', desc: 'Deinen 1. Power-Tag gemeistert', check: (d) => d >= 1 },
+      { id: 'streak3', icon: '🔥', title: '3-Tage-Flamme', desc: '3 Tage in Folge trainiert', check: (d, s) => s >= 3 },
+      { id: 'week1', icon: '⭐', title: 'Wochen-Held', desc: '7 Tage erfolgreich geschafft', check: (d) => d >= 7 },
+      { id: 'half', icon: '🏅', title: 'Halbzeit-Held', desc: '11 von 22 Tagen abgeschlossen', check: (d) => d >= 11 },
+      { id: 'pro', icon: '💪', title: 'Bewegungs-Profi', desc: '15 Tage voller Energie', check: (d) => d >= 15 },
+      { id: 'finisher', icon: '👑', title: 'Legende', desc: 'Alle 22 Tage geschafft!', check: (d) => d >= 22 }
+    ];
+
+    const QUESTS = [
+      { id: 'q1', icon: '⚡', title: 'Starte deine Reise', desc: 'Schließe 1 Trainingseinheit ab', target: 1, getVal: (d) => d, xp: 30 },
+      { id: 'q2', icon: '🔥', title: '3-Tage-Power', desc: 'Halte eine 3-Tage-Serie', target: 3, getVal: (d, s) => s, xp: 60 },
+      { id: 'q3', icon: '💪', title: 'Volle Kraft voraus', desc: 'Schließe 5 Tage ab', target: 5, getVal: (d) => d, xp: 100 },
+      { id: 'q4', icon: '🏆', title: 'Zielgerade', desc: 'Schließe 15 Tage ab', target: 15, getVal: (d) => d, xp: 200 }
+    ];
+
+    // 22 Tage: Mi, 23.12.2026 bis Mi, 13.01.2027
+    const WEEKDAYS = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+    function buildDays() {
+      const list = [];
+      const start = new Date(2026, 11, 23);
+      for (let i = 0; i < 22; i++) {
+        const dt = new Date(start);
+        dt.setDate(start.getDate() + i);
+        const yyyy = dt.getFullYear();
+        const mm = String(dt.getMonth() + 1).padStart(2, '0');
+        const dd = String(dt.getDate()).padStart(2, '0');
+        const tpl = TEMPLATES[i % TEMPLATES.length];
+        list.push({
+          index: i,
+          key: `${yyyy}-${mm}-${dd}`,
+          label: `${WEEKDAYS[dt.getDay()]} ${dd}.${mm}.`,
+          ...tpl
+        });
+      }
+      return list;
+    }
+
+    const DAYS = buildDays();
+    const STORAGE_KEY = 'bewegungsreise_v2_power';
+
+    let state = {
+      completed: {},
+      xp: 0
+    };
+
+    // Lektions-State
+    let lessonDayIdx = 0;
+    let lessonStepIdx = 0;
+    let stepTimerSec = 120;
+    let stepTimerId = null;
+    let stepTimerRunning = false;
+
+    // =========================================================================
+    // 3. SPEICHERN & LADEN
+    // =========================================================================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getCompletedCount() {
+      return DAYS.filter(d => !!state.completed[d.key]).length;
+    }
+    function getBestStreak() {
+      let best = 0, curr = 0;
+      for (const d of DAYS) {
+        if (state.completed[d.key]) { curr++; best = Math.max(best, curr); }
+        else curr = 0;
+      }
+      return best;
+    }
+    function getCurrentDayIndex() {
+      const firstOpen = DAYS.findIndex(d => !state.completed[d.key]);
+      return firstOpen >= 0 ? firstOpen : 21;
+    }
+
+    // =========================================================================
+    // 4. UI RENDERING
+    // =========================================================================
+    function renderAll() {
+      const done = getCompletedCount();
+      const streak = getBestStreak();
+      const pct = Math.round((done / DAYS.length) * 100);
+      const mins = DAYS.filter(d => state.completed[d.key]).reduce((acc, d) => acc + d.minutes, 0);
+
+      document.getElementById('statStreak').textContent = streak;
+      document.getElementById('statXP').textContent = `${state.xp} XP`;
+      document.getElementById('statDaysHeader').textContent = `${done}/22`;
+      document.getElementById('journeyDonePill').textContent = `${done}/22`;
+
+      document.getElementById('achDone').textContent = done;
+      document.getElementById('achPct').textContent = pct;
+      document.getElementById('achBar').style.width = `${pct}%`;
+      document.getElementById('achStreak').textContent = streak;
+      document.getElementById('achXP').textContent = state.xp;
+      document.getElementById('achMinutes').textContent = mins;
+
+      document.getElementById('mascotSpeech').textContent = MASCOT_QUOTES[done % MASCOT_QUOTES.length];
+
+      renderPath();
+      renderQuests(done, streak);
+      renderBadges(done, streak);
+    }
+
+    function renderPath() {
+      const container = document.getElementById('pathContainer');
+      container.innerHTML = '';
+      const currentIdx = getCurrentDayIndex();
+      const offsets = [0, 44, 68, 44, 0, -44, -68, -44];
+
+      DAYS.forEach((day, idx) => {
+        const isDone = !!state.completed[day.key];
+        const isCurrent = idx === currentIdx && !isDone;
+        const offsetX = offsets[idx % offsets.length];
+
+        const wrap = document.createElement('div');
+        wrap.className = 'flex flex-col items-center relative';
+        wrap.style.transform = `translateX(${offsetX}px)`;
+
+        if (isCurrent) {
+          const pill = document.createElement('div');
+          pill.className = 'mb-2 px-3.5 py-1 rounded-xl bg-white border-2 border-duo-border text-duo-greenDark font-black text-xs tracking-wider shadow-sm';
+          pill.textContent = 'START';
+          wrap.appendChild(pill);
+        }
+
+        const btn = document.createElement('button');
+        btn.className = `path-node ${isDone ? 'node-done' : (isCurrent ? 'node-current' : 'node-future')}`;
+        btn.onclick = () => startLesson(idx);
+        btn.setAttribute('aria-label', `Tag ${idx + 1}: ${day.title}`);
+
+        if (isDone) {
+          btn.innerHTML = `<svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+        } else if (isCurrent) {
+          btn.innerHTML = `<svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 6.8L12 17.5 5.8 20.8 7 14 2 9.2l7.1-.9L12 2z"/></svg>`;
+        } else {
+          btn.innerHTML = `<span class="text-xl font-black">${idx + 1}</span>`;
+        }
+
+        const caption = document.createElement('div');
+        caption.className = 'mt-1.5 text-center';
+        caption.innerHTML = `
+          <p class="text-[11px] font-black ${isDone ? 'text-amber-600' : (isCurrent ? 'text-duo-greenDark' : 'text-duo-muted')}">${day.label}</p>
+          <p class="text-[10px] font-bold text-duo-muted max-w-[116px] truncate">${day.title}</p>
+        `;
+
+        wrap.appendChild(btn);
+        wrap.appendChild(caption);
+        container.appendChild(wrap);
+      });
+    }
+
+    function renderQuests(done, streak) {
+      const box = document.getElementById('questsList');
+      box.innerHTML = '';
+      QUESTS.forEach(q => {
+        const val = Math.min(q.target, q.getVal(done, streak));
+        const pct = Math.round((val / q.target) * 100);
+        const completed = val >= q.target;
+
+        const row = document.createElement('div');
+        row.className = `p-3.5 rounded-2xl border-2 space-y-2 ${completed ? 'bg-lime-50 border-duo-green' : 'bg-duo-bg border-duo-border'}`;
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-2xl shrink-0">${q.icon}</span>
+              <div class="min-w-0">
+                <p class="text-sm font-black text-duo-text truncate">${q.title}</p>
+                <p class="text-xs font-bold text-duo-muted truncate">${q.desc}</p>
+              </div>
+            </div>
+            <span class="text-xs font-black px-2.5 py-1 rounded-xl shrink-0 ${completed ? 'bg-duo-green text-white' : 'bg-yellow-100 text-amber-700'}">
+              ${completed ? 'Fertig! ✓' : `+${q.xp} XP`}
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex-1 h-3 bg-white rounded-full overflow-hidden border border-duo-border">
+              <div class="h-full ${completed ? 'bg-duo-green' : 'bg-duo-yellow'} rounded-full transition-all duration-500" style="width:${pct}%"></div>
+            </div>
+            <span class="text-[11px] font-black text-duo-muted shrink-0">${val}/${q.target}</span>
+          </div>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function renderBadges(done, streak) {
+      const box = document.getElementById('badgesList');
+      box.innerHTML = '';
+      BADGES.forEach(b => {
+        const unlocked = b.check(done, streak);
+        const row = document.createElement('div');
+        row.className = `flex items-center gap-3.5 p-3 rounded-2xl border-2 transition ${
+          unlocked ? 'bg-yellow-50 border-yellow-300' : 'bg-duo-bg border-duo-border opacity-65'
+        }`;
+        row.innerHTML = `
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 ${
+            unlocked ? 'bg-duo-yellow/30' : 'bg-duo-border grayscale'
+          }">${b.icon}</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-black text-duo-text">${b.title}</p>
+            <p class="text-xs font-bold text-duo-muted">${b.desc}</p>
+          </div>
+          <span class="text-xs font-black px-2.5 py-1 rounded-xl shrink-0 ${
+            unlocked ? 'bg-duo-green text-white' : 'bg-duo-border text-duo-muted'
+          }">${unlocked ? 'Frei!' : 'Offen'}</span>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // 5. DUOLINGO-STYLE STEP-BY-STEP LEKTIONS-MODUS
+    // =========================================================================
+    function startLesson(dayIdx) {
+      lessonDayIdx = dayIdx;
+      lessonStepIdx = 0;
+      document.getElementById('lessonOverlay').classList.remove('hidden');
+      renderLessonStep();
+    }
+
+    function closeLesson() {
+      stopStepTimer();
+      stopAthleteAnimation();
+      document.getElementById('lessonOverlay').classList.add('hidden');
+    }
+
+    function renderLessonStep() {
+      stopStepTimer();
+      const day = DAYS[lessonDayIdx];
+      const total = day.exercises.length;
+      const ex = day.exercises[lessonStepIdx];
+
+      const remainingSec = day.exercises.slice(lessonStepIdx).reduce((sum, e) => sum + e.sec, 0);
+      const remM = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+      const remS = String(remainingSec % 60).padStart(2, '0');
+
+      const pct = Math.round(((lessonStepIdx + 1) / total) * 100);
+      document.getElementById('lessonProgressBar').style.width = `${pct}%`;
+      document.getElementById('lessonStepCounter').textContent = `${lessonStepIdx + 1}/${total}`;
+      document.getElementById('lessonTotalLeft').textContent = `noch ${remM}:${remS}`;
+      document.getElementById('lessonDayBadge').textContent = `Tag ${day.index + 1} · ${day.label}`;
+      document.getElementById('lessonIntensityBadge').textContent = `• ${day.intensity}`;
+      document.getElementById('lessonExTitle').textContent = ex.name;
+      document.getElementById('lessonExTarget').textContent = ex.target;
+      const tipEl = document.getElementById('lessonCoachTip');
+      if (tipEl) tipEl.textContent = ex.tip;
+      startAthleteAnimation(ex.pose);
+
+      stepTimerSec = ex.sec;
+      updateStepTimerDisplay();
+
+      const nextBtn = document.getElementById('lessonNextBtn');
+      if (lessonStepIdx === total - 1) {
+        nextBtn.textContent = 'Tag abschließen! (+100 XP)';
+      } else {
+        nextBtn.textContent = 'Fertig! Weiter';
+      }
+
+      // Animation neu triggern
+      const body = document.getElementById('lessonStepBody');
+      body.classList.remove('step-enter');
+      void body.offsetWidth;
+      body.classList.add('step-enter');
+    }
+
+    function nextLessonStep() {
+      const day = DAYS[lessonDayIdx];
+      if (lessonStepIdx < day.exercises.length - 1) {
+        lessonStepIdx++;
+        renderLessonStep();
+      } else {
+        finishLesson();
+      }
+    }
+
+    function finishLesson() {
+      stopStepTimer();
+      stopAthleteAnimation();
+      const day = DAYS[lessonDayIdx];
+      const wasDone = !!state.completed[day.key];
+      state.completed[day.key] = true;
+      if (!wasDone) state.xp += 100;
+      saveState();
+
+      document.getElementById('lessonOverlay').classList.add('hidden');
+      renderAll();
+      launchConfetti();
+
+      document.getElementById('congratsStreak').textContent = getBestStreak();
+      document.getElementById('congratsText').textContent =
+        `Tag ${day.index + 1} (${day.title}) gemeistert! Volle 20 Minuten durchgezogen – ich bin mega stolz auf dich.`;
+      document.getElementById('congratsModal').classList.remove('hidden');
+    }
+
+    function closeCongratsModal() {
+      document.getElementById('congratsModal').classList.add('hidden');
+    }
+
+    // Übungs-Timer
+    function updateStepTimerDisplay() {
+      const m = String(Math.floor(stepTimerSec / 60)).padStart(2, '0');
+      const s = String(stepTimerSec % 60).padStart(2, '0');
+      const disp = document.getElementById('stepTimerDisplay');
+      if (disp) disp.textContent = `${m}:${s}`;
+    }
+
+    function toggleStepTimer() {
+      const btn = document.getElementById('stepTimerBtn');
+      if (stepTimerRunning) {
+        stopStepTimer();
+      } else {
+        if (stepTimerSec <= 0) stepTimerSec = DAYS[lessonDayIdx].exercises[lessonStepIdx].sec;
+        stepTimerRunning = true;
+        btn.textContent = 'Pause';
+        btn.className = 'btn-3d btn-orange rounded-2xl px-5 py-3 text-sm font-black';
+        stepTimerId = setInterval(() => {
+          stepTimerSec--;
+          updateStepTimerDisplay();
+          if (stepTimerSec <= 0) {
+            stopStepTimer();
+            showToast('Zeit um! 💪', 'Stark durchgehalten – tippe auf "Fertig!"');
+          }
+        }, 1000);
+      }
+    }
+
+    function stopStepTimer() {
+      clearInterval(stepTimerId);
+      stepTimerRunning = false;
+      const btn = document.getElementById('stepTimerBtn');
+      if (btn) {
+        btn.textContent = 'Start';
+        btn.className = 'btn-3d btn-blue rounded-2xl px-5 py-3 text-sm font-black';
+      }
+    }
+
+    function resetStepTimer() {
+      stopStepTimer();
+      stepTimerSec = DAYS[lessonDayIdx].exercises[lessonStepIdx].sec;
+      updateStepTimerDisplay();
+    }
+
+    // =========================================================================
+    // 6. KONFETTI, TABS, TOAST & RESET
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#58CC02', '#1CB0F6', '#FFC800', '#FF9600', '#FF4B4B'];
+      const pieces = Array.from({ length: 100 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 160,
+        r: 5 + Math.random() * 7,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4.5,
+        vy: 3.2 + Math.random() * 4.5,
+        rot: Math.random() * 360
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 6;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.65);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 130) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tabPath').classList.toggle('hidden', tab !== 'path');
+      document.getElementById('tabQuests').classList.toggle('hidden', tab !== 'quests');
+
+      document.getElementById('navPath').className = tab === 'path'
+        ? 'flex flex-col items-center justify-center py-2 rounded-2xl bg-sky-50 border-2 border-sky-200 text-duo-blue'
+        : 'flex flex-col items-center justify-center py-2 rounded-2xl border-2 border-transparent text-duo-muted';
+
+      document.getElementById('navQuests').className = tab === 'quests'
+        ? 'flex flex-col items-center justify-center py-2 rounded-2xl bg-sky-50 border-2 border-sky-200 text-duo-blue'
+        : 'flex flex-col items-center justify-center py-2 rounded-2xl border-2 border-transparent text-duo-muted';
+    }
+
+    function showToast(title, msg) {
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastBanner').classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => document.getElementById('toastBanner').classList.add('hidden'), 3500);
+    }
+
+    function askReset() {
+      document.getElementById('resetBox').innerHTML = `
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-extrabold text-duo-red">Wirklich neu starten?</span>
+          <button onclick="doReset()" class="btn-3d bg-duo-red border-b-4 border-red-700 text-white rounded-xl px-3 py-1.5 text-xs font-black">Ja, löschen</button>
+          <button onclick="cancelReset()" class="btn-3d btn-white rounded-xl px-3 py-1.5 text-xs font-extrabold">Abbrechen</button>
+        </div>
+      `;
+    }
+    function cancelReset() {
+      document.getElementById('resetBox').innerHTML = `
+        <button onclick="askReset()" class="btn-3d btn-white rounded-xl px-4 py-2 text-xs font-extrabold text-duo-red">Fortschritt zurücksetzen</button>
+      `;
+    }
+    function doReset() {
+      state.completed = {};
+      state.xp = 0;
+      saveState();
+      cancelReset();
+      renderAll();
+      showToast('Neu gestartet', 'Alles ist bereit für Tag 1!');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
